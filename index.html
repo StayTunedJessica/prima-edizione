@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>STAY TUNED! · Ogni impresa ha una storia</title>
+<meta name="description" content="Prima edizione, progetto pilota 2027. Entriamo in poche aziende italiane e ne raccontiamo la storia da dentro. La prima edizione è offerta da STAY TUNED!">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F6F2FA; --ink:#1E0F33; --muted:#6E6280; --line:#E3D8EE;
+  --viola:#5E2590; --viola2:#441A66; --viola3:#E9DFF3;
+  --lime:#CCE310; --coral:#FF5757; --white:#fff;
+  --sans:"Helvetica Neue",Helvetica,Arial,sans-serif;
+  --cond:"Barlow Condensed","Helvetica Neue Condensed","Arial Narrow",sans-serif;
+  --mono:"JetBrains Mono",Menlo,monospace;
+  --pad:clamp(22px,5vw,72px);
+  --max:1160px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:var(--sans);font-size:18px;line-height:1.5;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
+
+/* gerarchia fissa: h1 · h2 · lead · testo · etichetta */
+h1,h2,h3{font-family:var(--cond);font-weight:700;text-transform:uppercase;letter-spacing:-.01em;line-height:.92}
+h1{font-size:clamp(46px,7.6vw,108px)}
+h2{font-size:clamp(40px,5.6vw,72px)}
+h3{font-size:30px;line-height:1}
+.lead{font-size:clamp(19px,2vw,23px);line-height:1.45;color:var(--muted);max-width:860px}
+.lab{font-family:var(--mono);font-size:13px;letter-spacing:.08em;text-transform:uppercase;color:var(--viola)}
+em{font-style:normal;color:var(--viola)}
+section{padding:clamp(72px,10vw,128px) 0}
+.sec-head{display:grid;gap:18px;margin-bottom:clamp(36px,5vw,56px)}
+
+/* ---------- APERTURA: il mirino ---------- */
+.hero{background:var(--viola);color:var(--white);min-height:100svh;padding:0;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.hero .bar{display:flex;justify-content:space-between;align-items:center;padding:26px var(--pad);position:relative;z-index:3;max-width:var(--max);margin:0 auto;width:100%}
+.hero .bar img{height:26px;filter:brightness(0) invert(1)}
+.hero .bar .lab{color:rgba(255,255,255,.75)}
+.frame{position:absolute;inset:clamp(70px,9vh,96px) clamp(14px,3vw,40px) clamp(18px,4vh,40px);pointer-events:none;z-index:1}
+.frame i{position:absolute;width:44px;height:44px;border:3px solid rgba(255,255,255,.55)}
+.frame i:nth-child(1){left:0;top:0;border-right:0;border-bottom:0}
+.frame i:nth-child(2){right:0;top:0;border-left:0;border-bottom:0}
+.frame i:nth-child(3){left:0;bottom:0;border-right:0;border-top:0}
+.frame i:nth-child(4){right:0;bottom:0;border-left:0;border-top:0}
+.rec{position:absolute;top:22px;left:26px;display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:14px;letter-spacing:.1em}
+.rec b{width:13px;height:13px;border-radius:50%;background:var(--coral);animation:blink 1.2s steps(2,start) infinite}
+@keyframes blink{to{visibility:hidden}}
+.tc{position:absolute;top:22px;right:26px;font-family:var(--mono);font-size:14px;letter-spacing:.08em;color:rgba(255,255,255,.8)}
+.hero .body{position:relative;z-index:2;flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px var(--pad) 90px;max-width:var(--max);margin:0 auto;width:100%}
+.hero h1 .l{display:block;overflow:hidden;padding-bottom:.07em;margin-bottom:-.07em}
+.hero h1 .l span{display:inline-block}
+.hero h1 .hl{color:var(--lime)}
+.hero .lead{color:rgba(255,255,255,.88);margin-top:28px}
+.pilot{display:inline-flex;align-items:center;gap:12px;align-self:flex-start;margin-bottom:28px;background:var(--lime);color:var(--ink);font-family:var(--mono);font-size:13px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;padding:9px 16px;border-radius:40px}
+.pilot b{font-weight:500;opacity:.55}
+.pilot .pm{display:none}
+.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin-top:40px}
+.btn{display:inline-flex;align-items:center;gap:12px;font-family:var(--cond);font-size:24px;font-weight:600;text-transform:uppercase;letter-spacing:.02em;text-decoration:none;padding:16px 28px;border-radius:60px;border:2px solid transparent;cursor:pointer;transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lime{background:var(--lime);color:var(--ink)}
+.btn.ghost{border-color:rgba(255,255,255,.5);color:var(--white)}
+.btn.viola{background:var(--viola);color:var(--white)}
+.btn .arr{transition:transform .2s}
+.btn:hover .arr{transform:translateX(4px)}
+.scrub{position:absolute;left:var(--pad);right:var(--pad);bottom:clamp(30px,5vh,52px);z-index:2;height:4px;background:rgba(255,255,255,.2);border-radius:4px}
+.scrub span{position:absolute;inset:0 auto 0 0;width:0;background:var(--lime);border-radius:4px}
+
+/* ---------- IL PERCHÉ ---------- */
+.why .big{font-family:var(--cond);font-weight:600;font-size:clamp(34px,4.6vw,58px);line-height:1.02;text-transform:uppercase;max-width:980px}
+.why .big .dim{color:#B9AECB}
+.why .cols{display:grid;grid-template-columns:1fr 1fr;gap:clamp(24px,5vw,64px);margin-top:48px}
+.why p strong{color:var(--ink);font-weight:600}
+.chapters{padding-bottom:clamp(40px,5vw,64px)}
+.how{padding-top:clamp(40px,5vw,64px)}
+.steps .s.pub .dot,.steps .s.pub.on .dot{background:var(--lime);color:var(--ink);border-color:var(--lime)}
+.why p{color:var(--muted)}
+
+/* ---------- IL FORMAT: la camminata ---------- */
+.walk{background:var(--white)}
+.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:12px}
+.steps:before{content:"";position:absolute;left:0;right:0;top:19px;border-top:2px dashed var(--line)}
+.steps .s{position:relative;padding-right:18px}
+.steps .dot{width:40px;height:40px;border-radius:50%;background:var(--bg);border:2px solid var(--viola);display:flex;align-items:center;justify-content:center;font-family:var(--mono);font-size:13px;color:var(--viola);position:relative;z-index:1;transition:background .4s,color .4s}
+.steps .s.on .dot{background:var(--viola);color:var(--white)}
+.steps h3{margin:22px 0 8px;font-size:26px}
+.steps p{font-size:16px;color:var(--muted)}
+
+/* ---------- I CAPITOLI: il player ---------- */
+.player{background:var(--ink);color:var(--white);border-radius:28px;padding:clamp(22px,4vw,44px);position:relative;overflow:hidden}
+.player .top{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:26px}
+.player .top .lab{color:var(--lime)}
+.player .now{font-family:var(--cond);font-size:clamp(34px,5vw,64px);font-weight:700;text-transform:uppercase;line-height:1;min-height:1.05em}
+.player .now small{display:block;font-family:var(--sans);text-transform:none;font-weight:400;font-size:clamp(17px,1.8vw,20px);color:rgba(255,255,255,.75);margin-top:12px;line-height:1.4}
+.track{display:flex;gap:6px;margin-top:34px}
+.track button{flex:1;height:8px;border:0;border-radius:6px;background:rgba(255,255,255,.18);cursor:pointer;position:relative;overflow:hidden}
+.track button i{position:absolute;inset:0;width:0;background:var(--lime)}
+.track button.done i{width:100%}
+.chaps{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:12px}
+.chaps button{background:none;border:0;color:rgba(255,255,255,.55);text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;cursor:pointer;padding:4px 0;line-height:1.35}
+.chaps button.on{color:var(--white)}
+.chaps button span{display:block;color:var(--lime);opacity:.8}
+.player .pp{display:flex;align-items:center;gap:10px;font-family:var(--mono);font-size:13px;color:rgba(255,255,255,.7);background:none;border:1px solid rgba(255,255,255,.3);border-radius:40px;padding:7px 14px;cursor:pointer}
+
+/* ---------- COME LAVORIAMO ---------- */
+.how .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--white);border:1px solid var(--line);border-radius:22px;padding:30px}
+.card .lab{margin-bottom:14px;display:block}
+.card ul{list-style:none;display:grid;gap:10px}
+.card li{font-size:17px;padding-left:20px;position:relative}
+.card li:before{content:"";position:absolute;left:0;top:10px;width:8px;height:8px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 2px var(--viola)}
+
+/* ---------- DOVE ESCE ---------- */
+.reach{background:var(--viola);color:var(--white)}
+.reach .lab{color:var(--lime)}
+.reach .lead{color:rgba(255,255,255,.85)}
+.reach .num{font-family:var(--cond);font-weight:700;font-size:clamp(84px,15vw,200px);line-height:.85;color:var(--lime);letter-spacing:-.02em}
+.reach .num{white-space:nowrap}
+.reach .num .u{font-size:.5em;margin-left:.08em}
+.reach .numsub{font-family:var(--mono);font-size:14px;letter-spacing:.04em;color:rgba(255,255,255,.72);margin-top:14px;max-width:720px;line-height:1.5}
+.reach .numcap{font-family:var(--cond);font-size:clamp(24px,2.6vw,32px);text-transform:uppercase;font-weight:600;margin-top:14px;max-width:720px;line-height:1.05}
+.reach .split{display:grid;grid-template-columns:1.05fr 1fr;gap:clamp(30px,6vw,80px);align-items:end}
+.chan{display:grid;gap:0;border-top:1px solid rgba(255,255,255,.25)}
+.chan div{display:grid;grid-template-columns:150px 1fr;gap:14px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,.25);align-items:baseline}
+.chan b{font-family:var(--cond);font-size:26px;text-transform:uppercase;font-weight:700}
+.chan span{font-size:16px;color:rgba(255,255,255,.85)}
+.chan span strong{color:var(--lime);font-weight:600}
+.plus{margin-top:40px;display:flex;gap:16px;align-items:center;background:rgba(255,255,255,.1);border:2px solid var(--lime);border-radius:20px;padding:20px 24px}
+.plus .p{font-family:var(--cond);font-size:56px;font-weight:700;color:var(--lime);line-height:.8}
+.plus p{font-size:17px}
+
+/* ---------- COSA RESTA A VOI ---------- */
+.deal .grid{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.deal .card{display:flex;flex-direction:column;gap:10px;min-height:210px}
+.deal .card h3{color:var(--viola)}
+.deal .card p{font-size:16px;color:var(--muted)}
+.deal .card.free{background:var(--lime);border-color:var(--lime)}
+.deal .card.free h3{color:var(--ink)}
+.deal .card.free p{color:var(--ink)}
+.note{margin-top:26px;font-size:16px;color:var(--muted);max-width:760px}
+
+/* ---------- IL CIAK: i venerdì ---------- */
+.ciak{background:var(--white)}
+.fri{display:grid;grid-template-columns:repeat(5,1fr);gap:14px}
+.day{position:relative;border:2px solid var(--line);border-radius:18px;padding:18px 18px 20px;background:var(--bg);text-align:left;font:inherit;color:inherit;cursor:pointer;overflow:hidden;transition:border-color .2s,transform .2s}
+.day .clap{height:16px;margin:-18px -18px 16px;background:repeating-linear-gradient(-45deg,var(--ink) 0 14px,var(--white) 14px 28px);transform-origin:left bottom;transition:transform .25s}
+.day .wd{font-family:var(--mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.day .dd{font-family:var(--cond);font-weight:700;font-size:58px;line-height:.9;margin-top:4px}
+.day .mm{font-family:var(--cond);font-size:22px;text-transform:uppercase;font-weight:600}
+.day .st{margin-top:12px;font-family:var(--mono);font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--viola)}
+.day:not(.taken):hover{border-color:var(--viola);transform:translateY(-3px)}
+.day:not(.taken):hover .clap{transform:rotate(-12deg)}
+.day.taken{cursor:default;opacity:.62}
+.day.taken .clap{background:repeating-linear-gradient(-45deg,#B9AECB 0 14px,var(--white) 14px 28px)}
+.day.taken .st{color:var(--muted)}
+.day.taken:after{content:"Opzionato";position:absolute;right:-34px;bottom:30px;transform:rotate(-14deg);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;background:var(--coral);color:var(--white);padding:5px 40px}
+.day.pick{border-color:var(--viola);background:var(--viola3)}
+.day.pick .clap{animation:snap .5s ease}
+@keyframes snap{0%{transform:rotate(-24deg)}60%{transform:rotate(3deg)}100%{transform:rotate(0)}}
+.ciak .foot{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:space-between;margin-top:34px}
+.ciak .foot p{font-size:16px;color:var(--muted);max-width:720px}
+.sel{display:none;margin-top:26px;background:var(--ink);color:var(--white);border-radius:22px;padding:26px 28px;gap:18px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.sel.show{display:flex}
+.sel .t{font-family:var(--cond);font-size:clamp(28px,3vw,40px);text-transform:uppercase;font-weight:700;line-height:1}
+.sel .t em{color:var(--lime)}
+.sel p{font-size:15px;color:rgba(255,255,255,.75);margin-top:6px}
+
+/* ---------- CHI VI RACCONTA ---------- */
+.who .split{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(28px,6vw,80px);align-items:center}
+.who .ph{border-radius:26px;overflow:hidden;aspect-ratio:4/5;background:var(--viola)}
+.who .ph img{width:100%;height:100%;object-fit:cover;object-position:center 20%}
+.who p{color:var(--muted);margin-top:18px;max-width:680px}
+.who .people{display:grid;gap:16px;margin-top:30px}
+.who .people div{border-left:4px solid var(--lime);padding-left:16px}
+.who .people b{font-family:var(--cond);font-size:26px;text-transform:uppercase;display:block;line-height:1}
+.who .people span{font-size:16px;color:var(--muted)}
+
+/* ---------- FAQ ---------- */
+.faq details{border-bottom:1px solid var(--line);padding:22px 0}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;font-family:var(--cond);font-size:28px;font-weight:600;text-transform:uppercase;line-height:1.05}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary:after{content:"+";color:var(--viola);font-size:34px;line-height:.8;transition:transform .2s}
+.faq details[open] summary:after{transform:rotate(45deg)}
+.faq details p{margin-top:12px;color:var(--muted);max-width:760px}
+
+/* ---------- CHIUSURA ---------- */
+.end{background:var(--lime);text-align:left}
+.end h2{max-width:900px}
+.end .lead{color:var(--ink);opacity:.8;margin-top:20px}
+footer{background:var(--ink);color:rgba(255,255,255,.6);font-size:13px;padding:30px 0;line-height:1.6}
+footer .wrap{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center}
+footer img{height:20px;filter:brightness(0) invert(1);opacity:.85}
+
+/* entrate */
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+
+/* ---------- TELEFONO ---------- */
+@media (max-width:900px){
+  .why .cols,.reach .split,.who .split{grid-template-columns:1fr}
+  .steps{grid-template-columns:1fr;gap:22px}
+  .steps:before{left:19px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--line)}
+  .steps .s{display:grid;grid-template-columns:40px 1fr;column-gap:18px;padding:0}
+  .steps h3{margin:6px 0 4px;grid-column:2}
+  .steps p{grid-column:2}
+  .how .grid,.deal .grid{grid-template-columns:1fr 1fr}
+  .fri{grid-template-columns:repeat(2,1fr)}
+  .chaps{grid-template-columns:repeat(3,1fr);row-gap:10px}
+  .who .ph{aspect-ratio:1/1;max-height:420px}
+}
+@media (max-width:560px){
+  body{font-size:17px}
+  .how .grid,.deal .grid{grid-template-columns:1fr}
+  .deal .card{min-height:0}
+  .chan div{grid-template-columns:1fr;gap:2px}
+  .cta-row .btn{width:100%;justify-content:center}
+  .hero .bar .lab{display:none}
+  .tc{display:none}
+  .day .dd{font-size:48px}
+  .sel .btn{width:100%;justify-content:center}
+  .btn{font-size:19px;padding:14px 20px;line-height:1.1;text-align:center}
+  .btn .arr{display:none}
+  .pilot{font-size:11px;line-height:1.4}
+  .pilot .pa,.pilot b,.pilot .pl{display:none}
+  .pilot .pm{display:inline}
+  .hero .body{padding-top:64px}
+  section{padding:64px 0}
+}
+@media (prefers-reduced-motion:reduce){
+  .rv{opacity:1;transform:none;transition:none}
+  .rec b{animation:none}
+}
+</style>
+</head>
+<body>
+
+<!-- APERTURA -->
+<header class="hero" id="top">
+  <div class="frame" aria-hidden="true"><i></i><i></i><i></i><i></i><div class="rec"><b></b>REC</div><div class="tc" id="tc">00:00:00:00</div></div>
+  <div class="bar">
+    <img src="asset/logo-orizzontale.png" alt="STAY TUNED!">
+    <span class="lab">Prima edizione · 2027</span>
+  </div>
+  <div class="body">
+    <span class="pilot"><span class="pa">Progetto pilota</span><b>·</b> <span class="pl">Su invito</span><span class="pm">Progetto pilota · Su invito</span></span>
+    <h1 aria-label="Ogni impresa ha una storia. Noi vogliamo raccontarla.">
+      <span class="l"><span>Ogni impresa</span></span>
+      <span class="l"><span>ha una storia.</span></span>
+      <span class="l"><span class="hl">Noi vogliamo raccontarla.</span></span>
+    </h1>
+    <p class="lead">Entriamo nella vostra azienda e raccontiamo chi l'ha costruita: le scelte, le generazioni, i mercati che cambiano. Un racconto umano, non un video istituzionale.</p>
+    <div class="cta-row">
+      <a class="btn lime" href="#venerdi">Scegliete il vostro slot per la registrazione <span class="arr">→</span></a>
+      <a class="btn ghost" href="#perche">Scoprite il progetto</a>
+    </div>
+  </div>
+  <div class="scrub" aria-hidden="true"><span id="scrub"></span></div>
+</header>
+
+<!-- IL PERCHÉ -->
+<section class="why" id="perche">
+  <div class="wrap">
+    <div class="sec-head"><span class="lab rv">01 · Il perché</span></div>
+    <p class="big rv">Le aziende non sono fatte solo di fatturato. <span class="dim">Sono fatte di storie.</span> E le più belle, quasi sempre, restano dentro.</p>
+    <div class="cols">
+      <p class="rv">Dietro ogni marchio ci sono <strong>decisioni, intuizioni, errori, generazioni e persone</strong>. Sono le cose che rendono unica un'azienda, ma chi la guida ha poco tempo per raccontarle e spesso è <strong>troppo dentro per accorgersi di quanto valgono</strong>.</p>
+      <p class="rv">Le persone sono abituate a vedere le aziende da fuori. <strong>Noi vogliamo portarle dentro</strong>, con il linguaggio e i formati che oggi si guardano davvero sui social. È lì che si costruisce <strong>la fiducia in un'impresa</strong>.</p>
+    </div>
+  </div>
+</section>
+
+<!-- IL FORMAT -->
+<section class="walk">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab rv">02 · Il format</span>
+      <h2 class="rv">Dall'intervista <em>alla pubblicazione</em></h2>
+      <p class="lead rv">Niente studio, niente set. Un'intervista con calma, l'azienda mentre lavora e un racconto che arriva lontano.</p>
+    </div>
+    <div class="steps" id="steps">
+      <div class="s rv"><div class="dot">01</div><h3>Entriamo</h3><p>Con un'attrezzatura leggera, senza fermare il lavoro.</p></div>
+      <div class="s rv"><div class="dot">02</div><h3>Vi intervistiamo</h3><p>Seduti, con calma: chi ha costruito l'azienda e chi oggi la porta avanti.</p></div>
+      <div class="s rv"><div class="dot">03</div><h3>Riprendiamo</h3><p>L'azienda al lavoro: gli spazi, le lavorazioni, i dettagli che hanno una storia.</p></div>
+      <div class="s rv"><div class="dot">04</div><h3>Montiamo</h3><p>Il racconto prende forma e lo vedete prima di tutti.</p></div>
+      <div class="s rv pub"><div class="dot">05</div><h3>Pubblichiamo</h3><p>Su YouTube, Spotify, Instagram e LinkedIn, in collaborazione con voi.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- I CAPITOLI -->
+<section class="chapters">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab rv">03 · L'episodio</span>
+      <h2 class="rv">Sei capitoli, <em>una storia</em></h2>
+      <p class="lead rv">Non ci fermiamo a quello che sanno già tutti. Cerchiamo il passato, il presente e il futuro dell'azienda.</p>
+    </div>
+    <div class="player rv" id="player">
+      <div class="top">
+        <span class="lab" id="chapLab">Capitolo 1 di 6</span>
+        <button class="pp" id="pp" type="button" aria-label="Metti in pausa">❚❚ <span>Pausa</span></button>
+      </div>
+      <div class="now" id="now" aria-live="polite"></div>
+      <div class="track" id="track"></div>
+      <div class="chaps" id="chaps"></div>
+    </div>
+  </div>
+</section>
+
+<!-- COME LAVORIAMO -->
+<section class="how">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab rv">04 · Come lavoriamo</span>
+      <h2 class="rv">Il racconto si costruisce <em>insieme</em></h2>
+    </div>
+    <div class="grid">
+      <div class="card rv"><span class="lab">Prima</span><ul><li>Una call di mezz'ora per conoscerci</li><li>Scegliete voi chi parla</li><li>Decidete cosa mostrare e cosa no</li><li>Vi mandiamo le domande in anticipo</li></ul></div>
+      <div class="card rv"><span class="lab">Durante</span><ul><li>Due ore in azienda, il venerdì</li><li>Attrezzatura leggera</li><li>Riprese poco invasive</li><li>Il lavoro va avanti come sempre</li></ul></div>
+      <div class="card rv"><span class="lab">Dopo</span><ul><li>Montaggio editoriale</li><li>Vedete il video prima di tutti</li><li>Le vostre osservazioni entrano nel montato</li><li>Pubblichiamo insieme</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<!-- DOVE ESCE -->
+<section class="reach">
+  <div class="wrap">
+    <div class="sec-head"><span class="lab rv">05 · Dove esce</span></div>
+    <div class="split">
+      <div class="rv">
+        <div class="num" id="count" data-to="10">0</div>
+        <p class="numcap">visualizzazioni generate nel 2026 per le aziende che seguiamo</p>
+        <p class="numsub">100.000+ impression in un anno sul LinkedIn di Jessica · 28.500 follower su Instagram</p>
+        <div class="plus"><span class="p">+</span><p>I contenuti escono in collaborazione con voi: al nostro pubblico si somma anche il vostro.</p></div>
+      </div>
+      <div class="chan rv">
+        <div><b>YouTube</b><span>L'episodio completo</span></div>
+        <div><b>Spotify</b><span>La versione audio, da ascoltare in viaggio</span></div>
+        <div><b>Instagram</b><span>Reel, momenti e backstage su <strong>@stay_tuned.it</strong>, 28.500 follower</span></div>
+        <div><b>LinkedIn</b><span>Estratti in collaborazione, con il tag della vostra azienda</span></div>
+        <div><b>Inspire</b><span>Un estratto su Inspire Magazine</span></div>
+        <div><b>Substack</b><span>Il racconto dell'esperienza, con il link all'episodio</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- COSA RESTA A VOI -->
+<section class="deal">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab rv">06 · Cosa resta a voi</span>
+      <h2 class="rv">Vi chiediamo due ore. <em>Il resto è nostro.</em></h2>
+      <p class="lead rv">Siamo noi a chiedervi di aprirci le porte. Per questo le regole le decidete anche voi: chi parla, cosa si mostra, cosa resta fuori dall'inquadratura.</p>
+    </div>
+    <div class="grid">
+      <div class="card free rv"><span class="lab">Prima edizione</span><h3>Offerta da noi</h3><p>Per le aziende del progetto pilota. E il materiale girato resta anche a voi.</p></div>
+      <div class="card rv"><span class="lab">Il veto</span><h3>Decidete voi</h3><p>Se il montato non vi convince, non pubblichiamo nulla.</p></div>
+      <div class="card rv"><span class="lab">Il tempo</span><h3>Due ore</h3><p>Il venerdì in tarda mattinata o nel pomeriggio, senza fermare il lavoro.</p></div>
+      <div class="card rv"><span class="lab">I posti</span><h3>Pochi venerdì</h3><p>Un'azienda per venerdì e la prima edizione coinvolge poche realtà.</p></div>
+    </div>
+    <p class="note rv">Dalle edizioni successive il format diventa un servizio a pagamento. Per le aziende del pilota la prima edizione è offerta da STAY TUNED!</p>
+  </div>
+</section>
+
+<!-- IL CIAK -->
+<section class="ciak" id="venerdi">
+  <div class="wrap">
+    <div class="sec-head">
+      <span class="lab rv">07 · Il ciak</span>
+      <h2 class="rv">Scegliete <em>il vostro slot</em></h2>
+      <p class="lead rv">Registriamo il venerdì, in tarda mattinata o nel pomeriggio, un'azienda alla volta. Opzionate la data: la confermiamo insieme nella call di preparazione.</p>
+    </div>
+    <div class="fri" id="fri"></div>
+    <div class="sel" id="sel" aria-live="polite">
+      <div><div class="t">Venerdì <em id="selDate"></em></div><p>Vi rispondiamo entro un giorno lavorativo per fissare la call di mezz'ora.</p></div>
+      <a class="btn lime" id="selGo" href="#">Opziona questa data <span class="arr">→</span></a>
+    </div>
+    <div class="foot">
+      <p>Nessuna data vi va bene? Scriveteci e ne troviamo una nelle settimane successive.</p>
+      <a class="btn viola" href="mailto:info@stay-tuned.it?subject=Prima%20edizione%3A%20un%20venerd%C3%AC%20per%20la%20nostra%20azienda">Proponete voi una data</a>
+    </div>
+  </div>
+</section>
+
+<!-- CHI VI RACCONTA -->
+<section class="who">
+  <div class="wrap split">
+    <div class="ph rv"><img src="asset/jessica-volto.jpg" alt="Jessica Piccaia sul palco"></div>
+    <div>
+      <span class="lab rv">08 · Chi vi racconta</span>
+      <h2 class="rv" style="margin-top:18px">Dal 2014 <em>raccontiamo aziende</em></h2>
+      <p class="rv">STAY TUNED! nasce nel 2014 dalla passione per le storie che le aziende hanno dentro. Ogni giorno lavoriamo con le PMI italiane sulla loro comunicazione: questo progetto è la parte che ci piace di più, fatta per il pubblico.</p>
+      <div class="people">
+        <div class="rv"><b>Jessica Piccaia</b><span>Founder di STAY TUNED!, autrice di «Il social media marketing in azienda», in uscita a gennaio 2027. È lei a condurre le interviste.</span></div>
+        <div class="rv"><b>Giulio Anastasi</b><span>Business Development di STAY TUNED!. Organizza la giornata con voi e cura le riprese.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq">
+  <div class="wrap">
+    <div class="sec-head"><span class="lab rv">09 · Domande</span><h2 class="rv">Prima che ce lo chiediate</h2></div>
+    <details class="rv"><summary>Davvero non costa nulla?</summary><p>Sì, per le aziende della prima edizione. Non ci sono costi, né adesso né dopo. Il materiale girato resta anche a voi.</p></details>
+    <details class="rv"><summary>Chi deve esserci quel giorno?</summary><p>Chi ha costruito l'azienda o chi oggi la guida, più chi volete coinvolgere voi. Lo decidiamo insieme nella call di preparazione.</p></details>
+    <details class="rv"><summary>E se il risultato non ci piace?</summary><p>Vedete il montato prima della pubblicazione. Se non vi convince, non esce nulla.</p></details>
+    <details class="rv"><summary>Avete un episodio da mostrarci?</summary><p>Trattandosi della prima edizione, non ancora: proprio per questo coinvolgiamo un numero molto limitato di aziende nella fase iniziale.</p></details>
+  </div>
+</section>
+
+<!-- CHIUSURA -->
+<section class="end">
+  <div class="wrap">
+    <span class="lab">Prima edizione · 2027</span>
+    <h2 style="margin-top:18px">La vostra storia merita di essere vista</h2>
+    <p class="lead">Pochi venerdì, poche aziende, la prima edizione offerta da noi. Opzionate il vostro slot prima che finiscano.</p>
+    <div class="cta-row"><a class="btn viola" href="#venerdi">Scegliete il vostro slot per la registrazione <span class="arr">→</span></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <img src="asset/logo-orizzontale.png" alt="STAY TUNED!">
+    <span>Poggio Rusco (MN) · Piazza Gae Aulenti 1, Milano (MI) · P.IVA 02440890206 · REA MN-334379 · <a href="mailto:info@stay-tuned.it">info@stay-tuned.it</a> · <a href="https://www.iubenda.com/privacy-policy/33966951" target="_blank" rel="noopener">Privacy</a> · <a href="https://www.iubenda.com/privacy-policy/33966951/cookie-policy" target="_blank" rel="noopener">Cookie</a></span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/animejs@3.2.2/lib/anime.min.js"></script>
+<script>
+/* ===== CONFIGURAZIONE =====
+   PRENOTA: quando c'è la pagina di prenotazione Google, incollarne il link qui.
+   Finché è vuoto, il tasto apre una mail precompilata a info@stay-tuned.it. */
+const PRENOTA = '';
+const MAIL = 'info@stay-tuned.it';
+// venerdì: [giorno, mese (0=gen), anno, opzionato?]
+const VENERDI = [
+  [8,0,2027,true],[15,0,2027,true],[22,0,2027,true],
+  [29,0,2027,false],[5,1,2027,false],[12,1,2027,true],[19,1,2027,false],[26,1,2027,false],
+  [5,2,2027,false],[12,2,2027,false],[19,2,2027,false],
+  [9,3,2027,false],[16,3,2027,false],[23,3,2027,false],
+  [7,4,2027,false],[14,4,2027,false],[21,4,2027,false]
+];
+const MESI = ['gennaio','febbraio','marzo','aprile','maggio','giugno','luglio','agosto','settembre','ottobre','novembre','dicembre'];
+const CAPITOLI = [
+  ['Le origini','Da dove parte tutto: l\'idea, i primi passi, chi ci ha creduto per primo.'],
+  ['Le scelte','I momenti che hanno cambiato la traiettoria, compresi quelli difficili.'],
+  ['Il mestiere','Quello che da fuori non si vede: il gesto, il dettaglio, il saper fare.'],
+  ['Le persone','Chi rende possibile tutto questo, ogni giorno.'],
+  ['L\'evoluzione','Generazioni, mercati che cambiano, un\'impresa che si trasforma.'],
+  ['Il futuro','Dove sta andando l\'azienda. E come si fa conoscere oggi.']
+];
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* timecode del mirino */
+(function(){
+  const el = document.getElementById('tc'); let f = 0;
+  setInterval(()=>{ f++; const fr=f%25, s=Math.floor(f/25)%60, m=Math.floor(f/1500)%60;
+    el.textContent = `00:${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}:${String(fr).padStart(2,'0')}`; }, 40);
+})();
+
+/* entrata del titolo */
+if (window.anime && !reduce) {
+  anime.timeline({easing:'easeOutExpo'})
+    .add({targets:'.hero h1 .l span',translateY:['110%','0%'],duration:1100,delay:anime.stagger(120)})
+    .add({targets:'.hero .pilot, .hero .lead, .hero .cta-row',opacity:[0,1],translateY:[18,0],duration:900,delay:anime.stagger(110)},'-=700');
+}
+
+/* barra di avanzamento = scroll della pagina */
+const scrub = document.getElementById('scrub');
+addEventListener('scroll',()=>{ const h=document.documentElement; scrub.style.width = (h.scrollTop/(h.scrollHeight-h.clientHeight)*100)+'%'; },{passive:true});
+
+/* entrate allo scroll */
+const io = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }),{threshold:.15});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+
+/* la camminata: i punti si accendono uno dopo l'altro */
+const stepsIO = new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+  [...e.target.children].forEach((s,i)=>setTimeout(()=>s.classList.add('on'), reduce?0:350*i)); stepsIO.disconnect(); }}),{threshold:.4});
+stepsIO.observe(document.getElementById('steps'));
+
+/* il player dei capitoli */
+(function(){
+  const now=document.getElementById('now'), lab=document.getElementById('chapLab'),
+        track=document.getElementById('track'), chaps=document.getElementById('chaps'), pp=document.getElementById('pp');
+  CAPITOLI.forEach((c,i)=>{
+    const b=document.createElement('button'); b.type='button'; b.setAttribute('aria-label',c[0]); b.innerHTML='<i></i>'; b.onclick=()=>go(i,true); track.appendChild(b);
+    const t=document.createElement('button'); t.type='button'; t.innerHTML=`<span>0${i+1}</span>${c[0]}`; t.onclick=()=>go(i,true); chaps.appendChild(t);
+  });
+  let cur=0, playing=!reduce, timer=null, anim=null; const DUR=4200;
+  function go(i,manual){
+    cur=i; if(manual){ playing=false; setPP(); }
+    lab.textContent=`Capitolo ${i+1} di 6`;
+    now.innerHTML=`${CAPITOLI[i][0]}<small>${CAPITOLI[i][1]}</small>`;
+    [...track.children].forEach((b,k)=>{ b.classList.toggle('done',k<i); b.firstChild.style.width = k<i?'100%':'0'; });
+    [...chaps.children].forEach((b,k)=>b.classList.toggle('on',k===i));
+    if(anim) anim.pause(); clearTimeout(timer);
+    const bar=track.children[i].firstChild;
+    if(playing && window.anime){ anim=anime({targets:bar,width:['0%','100%'],duration:DUR,easing:'linear'}); timer=setTimeout(()=>go((i+1)%6),DUR); }
+    else bar.style.width='100%';
+  }
+  function setPP(){ pp.innerHTML = playing?'❚❚ <span>Pausa</span>':'▶ <span>Riproduci</span>'; pp.setAttribute('aria-label',playing?'Metti in pausa':'Riproduci'); }
+  pp.onclick=()=>{ playing=!playing; setPP(); go(cur); };
+  const pio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ go(0); pio.disconnect(); } }),{threshold:.35});
+  go(0); setPP(); if(playing){ if(anim) anim.pause(); clearTimeout(timer); pio.observe(document.getElementById('player')); }
+})();
+
+/* il contatore */
+(function(){
+  const el=document.getElementById('count'), to=+el.dataset.to, fmt=n=>Math.round(n)+'<span class="u">mln+</span>';
+  if(reduce || !window.anime){ el.innerHTML=fmt(to); return; }
+  const o={v:0};
+  const cio=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){
+    anime({targets:o,v:to,duration:1800,easing:'easeOutExpo',update:()=>el.innerHTML=fmt(o.v)}); cio.disconnect(); }}),{threshold:.5});
+  el.innerHTML=fmt(0); cio.observe(el);
+})();
+
+/* i venerdì */
+(function(){
+  const box=document.getElementById('fri'), sel=document.getElementById('sel'), sd=document.getElementById('selDate'), go=document.getElementById('selGo');
+  VENERDI.forEach(([d,m,y,taken])=>{
+    const b=document.createElement('button'); b.type='button'; b.className='day'+(taken?' taken':'');
+    b.innerHTML=`<div class="clap"></div><div class="wd">Venerdì</div><div class="dd">${d}</div><div class="mm">${MESI[m]}</div><div class="st">${taken?'&nbsp;':'Libero'}</div>`;
+    if(taken){ b.disabled=true; b.setAttribute('aria-label',`Venerdì ${d} ${MESI[m]}, già opzionato`); }
+    else b.onclick=()=>{
+      box.querySelectorAll('.day').forEach(x=>x.classList.remove('pick')); b.classList.add('pick');
+      const label=`${d} ${MESI[m]}`; sd.textContent=label;
+      go.href = PRENOTA || `mailto:${MAIL}?subject=${encodeURIComponent('Prima edizione: opzioniamo venerdì '+label)}&body=${encodeURIComponent('Buongiorno,\nvorremmo opzionare venerdì '+label+' '+y+' per il racconto della nostra azienda.\n\nAzienda:\nReferente:\nTelefono:\n\nGrazie!')}`;
+      if(PRENOTA){ go.target='_blank'; go.rel='noopener'; }
+      sel.classList.add('show'); sel.scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest'});
+    };
+    box.appendChild(b);
+  });
+})();
+</script>
+</body>
+</html>
